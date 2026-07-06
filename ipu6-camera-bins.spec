@@ -1,13 +1,13 @@
 %global commit 30e87664829782811a765b0ca9eea3a878a7ff29
-%global date 20250627
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
+%global date 20250627
 
 %global debug_package %{nil}
 
 Name:           ipu6-camera-bins
 Summary:        Proprietary image processing libraries for MIPI cameras through the Intel IPU6
-Version:        0
-Release:        5.%{date}git%{shortcommit}%{?dist}
+Version:        0^%{date}git%{shortcommit}
+Release:        6%{?dist}
 License:        Proprietary
 URL:            https://github.com/intel/ipu6-camera-bins
 ExclusiveArch:  x86_64
@@ -61,6 +61,9 @@ done
 %{_libdir}/*.so
 
 %changelog
+* Mon Jul 06 2026 Simone Caronni <negativo17@gmail.com> - 0^20250627git30e8766-6
+- Use proper snapshot format.
+
 * Fri Jun 27 2025 Simone Caronni <negativo17@gmail.com> - 0-5.20250627git30e8766
 - Update to latest snapshot.
 
